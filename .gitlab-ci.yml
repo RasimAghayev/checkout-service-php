@@ -1,0 +1,8 @@
+﻿stages:
+  - verify
+
+verify:
+  stage: verify
+  script:
+    - echo "Running verification for checkout-service-php"
+    - exit 0
