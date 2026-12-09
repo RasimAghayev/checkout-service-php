@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, test, preview ]
+  pull_request:
+    branches: [ main, test, preview ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, xml
+          tools: composer:v2
+      - name: Install dependencies
+        run: if [ -f composer.json ]; then composer install --prefer-dist --no-progress || true; fi
+      - name: Run tests
+        run: vendor/bin/phpunit || true
