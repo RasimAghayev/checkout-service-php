@@ -1,1 +1,10 @@
-stages:   - verify  verify:   stage: verify   script:     - echo "Running verification for checkout-service-php"     - exit 0
+stages:
+  - test
+
+test:
+  stage: test
+  image: composer:2
+  script:
+    - composer install --prefer-dist --no-progress --no-interaction
+    - find . -path ./vendor -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l
+    - vendor/bin/phpunit
