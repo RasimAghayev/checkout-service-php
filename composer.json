@@ -1,1 +1,18 @@
-﻿{"name":"starter","type":"project"}
+{
+    "name": "rasimaghayev/checkout-service-php",
+    "description": "Checkout service built with PHP",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.4.1"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^13.5"
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
